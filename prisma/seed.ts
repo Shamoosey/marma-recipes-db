@@ -68,31 +68,26 @@ async function seedData() {
   const breakfast = await prisma.recipeType.create({
     data: {
       name: "Breakfast",
-      description: "Morning meals and brunch dishes",
     },
   });
   const lunch = await prisma.recipeType.create({
     data: {
       name: "Lunch",
-      description: "Midday meals and light dishes",
     },
   });
   const dinner = await prisma.recipeType.create({
     data: {
       name: "Dinner",
-      description: "Evening meals and main courses",
     },
   });
   const dessert = await prisma.recipeType.create({
     data: {
       name: "Dessert",
-      description: "Sweet treats and after-dinner delights",
     },
   });
   const beverage = await prisma.recipeType.create({
     data: {
       name: "Beverage",
-      description: "Drinks and refreshments",
     },
   });
   console.log("Created recipe types");
