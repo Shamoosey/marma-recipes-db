@@ -1,6 +1,7 @@
 generator client {
   provider = "prisma-client-js"
   output   = "./generated/prisma"
+  binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
 }
 
 datasource db {
@@ -11,7 +12,10 @@ datasource db {
 model User {
   id                  String @id
   username            String
+  email               String?
   imageUrl            String?
+  updatedAt           DateTime @updatedAt @default(now())
+  createdAt           DateTime @default(now())
   userSavedRecipes    UserSavedRecipe[]
   userRecipes         Recipe[]
   comments            RecipeComment[]

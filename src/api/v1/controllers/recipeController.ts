@@ -7,7 +7,6 @@ import { recipeSchema } from "../validations/recipeValidation";
 import { validateRequest } from "../middleware/validate";
 import { getAuth, requireAuth } from "@clerk/express";
 import * as UserService from "../services/userService";
-import { findOrUpsertUser } from "../middleware/findOrUpsertUser";
 
 @Controller()
 export class RecipeController {
@@ -36,7 +35,7 @@ export class RecipeController {
   }
 
   @Get("/user-saved-recipes")
-  @UseBefore(requireAuth(), findOrUpsertUser)
+  @UseBefore(requireAuth())
   async getAllUserSavedRecipes(@Req() req: Request, @Res() res: Response) {
     try {
       const auth = getAuth(req);
@@ -53,7 +52,7 @@ export class RecipeController {
   }
 
   @Post("/user-saved-recipes/:id")
-  @UseBefore(requireAuth(), findOrUpsertUser)
+  @UseBefore(requireAuth())
   async toggleUserSavedRecipe(@Param("id") id: string, @Req() req: Request, @Res() res: Response) {
     try {
       const auth = getAuth(req);
@@ -71,7 +70,7 @@ export class RecipeController {
   }
 
   @Post("/recipes")
-  @UseBefore(requireAuth(), findOrUpsertUser, validateRequest(recipeSchema))
+  @UseBefore(requireAuth(), validateRequest(recipeSchema))
   async createRecipe(@Req() req: Request, @Res() res: Response) {
     try {
       const auth = getAuth(req);
@@ -92,7 +91,7 @@ export class RecipeController {
   }
 
   @Put("/recipes/:id")
-  @UseBefore(requireAuth(), findOrUpsertUser, validateRequest(recipeSchema))
+  @UseBefore(requireAuth(), validateRequest(recipeSchema))
   async updateRecipe(@Param("id") id: string, @Req() req: Request, @Res() res: Response) {
     try {
       const auth = getAuth(req);
@@ -111,7 +110,7 @@ export class RecipeController {
   }
 
   @Delete("/recipes/:id")
-  @UseBefore(requireAuth(), findOrUpsertUser)
+  @UseBefore(requireAuth())
   async deleteRecipe(@Param("id") id: string, @Req() req: Request, @Res() res: Response) {
     try {
       const auth = getAuth(req);
