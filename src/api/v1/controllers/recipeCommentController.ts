@@ -7,11 +7,10 @@ import { Controller, Delete, Get, Param, Post, Put, Req, Res, UseBefore } from "
 import { validateRequest } from "../middleware/validate";
 import { getAuth, requireAuth } from "@clerk/express";
 import * as UserService from "../services/userService";
-import { findOrUpsertUser } from "../middleware/findOrUpsertUser";
 import { recipeCommentSchema } from "../validations/recipeCommentValidation";
 
 @Controller()
-@UseBefore(requireAuth(), findOrUpsertUser)
+@UseBefore(requireAuth())
 export class RecipeCommentController {
   @Post("/recipe-comment")
   @UseBefore(validateRequest(recipeCommentSchema))

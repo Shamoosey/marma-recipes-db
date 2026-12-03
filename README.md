@@ -20,6 +20,9 @@ Create an .env file at the base of the repo and add the following configuration 
 - `CLERK_PUBLISHABLE_KEY` - This is your clerk publishable key
 - `CLERK_SECRET_KEY` - This is your clerk secret key
 
+Use this cmd to create a proxy6
+ngrok http 3000
+
 Example
 
 ```sh
