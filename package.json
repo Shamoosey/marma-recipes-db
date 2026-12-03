@@ -53,7 +53,7 @@
     "reflect-metadata": "^0.2.2",
     "routing-controllers": "^0.10.2",
     "routing-controllers-openapi": "^4.1.0",
-    "svix": "^2.11.2",
+    "svix": "^1.99.1",
     "tsoa": "^7.0.0-rc.0"
   }
 }
