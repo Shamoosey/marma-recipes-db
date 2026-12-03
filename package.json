@@ -1,5 +1,5 @@
 {
-  "name": "recipe-tracker-db",
+  "name": "marma-recipes-db",
   "version": "1.0.0",
   "description": "API for Recipe Tracker vite application",
   "license": "ISC",
