@@ -14,6 +14,8 @@ model User {
   username            String
   email               String?
   imageUrl            String?
+  updatedAt           DateTime @updatedAt @default(now())
+  createdAt           DateTime @default(now())
   userSavedRecipes    UserSavedRecipe[]
   userRecipes         Recipe[]
   comments            RecipeComment[]
