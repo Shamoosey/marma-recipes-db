@@ -37,6 +37,7 @@ model Recipe {
   prepTime       Int?
   cookTime       Int?
   ovenTemp       Int?
+  referenceUrl   String?
   updatedAt      DateTime @updatedAt
   createdAt      DateTime @default(now())
 

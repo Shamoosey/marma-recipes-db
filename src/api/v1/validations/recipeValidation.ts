@@ -9,6 +9,7 @@ export const recipeSchema = Joi.object({
   prepTime: Joi.number().allow(null).optional(),
   cookTime: Joi.number().allow(null).optional(),
   ovenTemp: Joi.number().allow(null).optional(),
+  referenceUrl: Joi.string().allow(null, "").optional(),
   recipeTypeId: requiredString("recipeTypeId"),
   ingredients: requiredArray("ingredients"),
   steps: requiredArray("steps"),

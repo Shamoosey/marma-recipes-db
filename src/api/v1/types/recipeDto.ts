@@ -10,6 +10,8 @@ export interface RecipeDto {
   imageUrl?: string;
   imageKey?: string;
 
+  referenceUrl?: string;
+
   ingredients: string[];
   steps: string[];
 
